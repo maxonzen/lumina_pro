@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Объекты — LUMINA PRO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #090a0f;
+      background: var(--accent-warm);
+      border-color: var(--accent-warm);
+    }
+    .ba-box {
+      position: relative;
+      height: 360px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+    .ba-after {
+      position: absolute;
+      inset: 0;
+      background: url('img/after.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 20px;
+      font-weight: 800;
+      color: var(--accent-warm);
+    }
+    .ba-before {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      background: url('img/before.jpg') left center/cover no-repeat;
+      border-right: 3px solid var(--accent-warm);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .ba-label {
+      background: rgba(9, 10, 15, 0.85);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .ba-slider {
+      width: 100%;
+      margin-bottom: 44px;
+      accent-color: var(--accent-warm);
+      cursor: ew-resize;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-line"></span> LUMINA PRO
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Решения и свет</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li>
+        <li><a href="portfolio.html" class="active">Объекты</a></li>
+        <li><a href="contacts.html">Замер и контакты</a></li>
+      </ul>
+      <button class="btn btn-primary" onclick="openLeadModal('Вызвать инженера на замер', 'Портфолио')">Замер за 0 ₽</button>
+      <button class="burger" id="burgerBtn">☰</button>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1 class="section-title">Реализованные объекты</h1>
+    <p class="section-subtitle">
+      Потяните ползунок, чтобы сравнить черновой этап и готовый световой контур, затем отфильтруйте проекты по зонам.
+    </p>
+
+    <div class="ba-box">
+      <div class="ba-after"><span class="ba-label">ПОСЛЕ · Теневой профиль + 4000K</span></div>
+      <div class="ba-before" id="baBefore"><span class="ba-label">ДО · Черновой этап</span></div>
+    </div>
+    <input type="range" min="10" max="90" value="50" class="ba-slider" id="baSlider" aria-label="Сравнение до и после">
+
+    <div class="filter-bar" id="roomFilters">
+      <button class="filter-btn active" data-room="all">Все объекты</button>
+      <button class="filter-btn" data-room="living">Кухня-гостиная</button>
+      <button class="filter-btn" data-room="bedroom">Спальня</button>
+      <button class="filter-btn" data-room="flat">Квартира целиком</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+      <article class="card reveal" data-room="living">
+        <img class="card-img" src="img/project1.jpg" alt="ЖК Волжские паруса">
+        <span style="color: var(--accent-warm); font-size: 12px; font-weight: 700;">КУХНЯ-ГОСТИНАЯ</span>
+        <h3 style="margin: 8px 0;">ЖК «Волжские паруса»</h3>
+        <p style="color: var(--text-secondary);">Геометрия из световых линий 30 мм и магнитный трек над островом.</p>
+        <div class="meta-row"><span>34 м²</span><span>1 день монтажа</span></div>
+      </article>
+
+      <article class="card reveal" data-room="bedroom">
+        <img class="card-img" src="img/project2.jpg" alt="Парящий контур в спальне">
+        <span style="color: var(--accent-warm); font-size: 12px; font-weight: 700;">СПАЛЬНЯ</span>
+        <h3 style="margin: 8px 0;">Парящий контур 2700K</h3>
+        <p style="color: var(--text-secondary);">Матовое полотно BAUF с мягкой вечерней подсветкой у изголовья.</p>
+        <div class="meta-row"><span>19 м²</span><span>6 часов</span></div>
+      </article>
+
+      <article class="card reveal" data-room="flat">
+        <img class="card-img" src="img/project3.jpg" alt="Евродвушка в Центральном районе">
+        <span style="color: var(--accent-warm); font-size: 12px; font-weight: 700;">КВАРТИРА ЦЕЛИКОМ</span>
+        <h3 style="margin: 8px 0;">Евродвушка в Центральном районе</h3>
+        <p style="color: var(--text-secondary);">Единый теневой профиль EuroKRAAB без единой вставки по периметру.</p>
+        <div class="meta-row"><span>58 м²</span><span>2 дня монтажа</span></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom: 10px;">
+          <span class="logo-line"></span> LUMINA PRO
+        </a>
+        <p>Студия современного освещения и натяжных потолков.</p>
+      </div>
+      <div>
+        <p>Ежедневно с 09:00 до 21:00</p>
+        <p style="color: var(--text-primary); font-weight: 700; font-size: 16px; margin-top: 4px;">+7 (8482) 00-00-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeLeadModal()">×</button>
+      <h3 id="modalTitle" style="font-size: 24px; margin-bottom: 8px;">Записаться на замер</h3>
+      <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+        Инженер привезет образцы профилей, полотен и сделает 3D-схему освещения.
+      </p>
+      <form class="js-lead-form">
+        <input type="hidden" name="context" id="leadContext" value="Портфолио">
+        <input type="text" name="name" class="input-field" placeholder="Ваше имя">
+        <input type="tel" name="phone" class="input-field" placeholder="+7 (999) 000-00-00" required>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Жду звонка инженера</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const baSlider = document.getElementById('baSlider');
+    const baBefore = document.getElementById('baBefore');
+    baSlider.addEventListener('input', () => {
+      baBefore.style.width = `${baSlider.value}%`;
+    });
+
+    const roomButtons = document.querySelectorAll('#roomFilters .filter-btn');
+    const portfolioCards = document.querySelectorAll('#portfolioGrid .card');
+    roomButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        roomButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const room = btn.dataset.room;
+        portfolioCards.forEach(card => {
+          const match = room === 'all' || card.dataset.room === room;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Решения и свет — LUMINA PRO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #090a0f;
+      background: var(--accent-warm);
+      border-color: var(--accent-warm);
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .spec-pill {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 20px 0 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+    .price-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent-warm);
+    }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .card-actions .btn {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-line"></span> LUMINA PRO
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html" class="active">Решения и свет</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li>
+        <li><a href="portfolio.html">Объекты</a></li>
+        <li><a href="contacts.html">Замер и контакты</a></li>
+      </ul>
+      <button class="btn btn-primary" onclick="openLeadModal('Вызвать инженера на замер', 'Каталог')">Замер за 0 ₽</button>
+      <button class="burger" id="burgerBtn">☰</button>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1 class="section-title">Решения и технологии</h1>
+    <p class="section-subtitle">
+      Собираем конфигурации под любой бюджет: от базового матового полотна до архитектурного света с диммированием.
+    </p>
+
+    <div class="filter-bar" id="catalogFilters">
+      <button class="filter-btn active" data-cat="all">Все решения</button>
+      <button class="filter-btn" data-cat="profiles">Профили и полотна</button>
+      <button class="filter-btn" data-cat="lines">Световые линии</button>
+      <button class="filter-btn" data-cat="tracks">Магнитные треки</button>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid">
+      <article class="card reveal" data-cat="profiles">
+        <img class="card-img" src="img/shadow.jpg" alt="Теневой потолок EuroKRAAB">
+        <span class="spec-pill">EuroKRAAB 4.0</span>
+        <h3>Теневой потолок</h3>
+        <p style="color: var(--text-secondary);">Ровный теневой зазор 6 мм по периметру без вставки и плинтуса.</p>
+        <div class="price-row">
+          <span style="color: var(--text-secondary); font-size: 14px;">Под ключ</span>
+          <span class="price-val">от 1 490 ₽/м²</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-outline" onclick="openSpec('Теневой потолок EuroKRAAB', 'Отступ от базового перекрытия 4–4.5 см, анодированный алюминий, полотно BAUF 205.')">Детали</button>
+          <a href="calculator.html?preset=shadow" class="btn btn-primary">В расчет</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="lines">
+        <img class="card-img" src="img/lines.jpg" alt="Световые линии 30 мм">
+        <span class="spec-pill">Flexy / Lumfer 30 мм</span>
+        <h3>Световые линии</h3>
+        <p style="color: var(--text-secondary);">Непрерывные светящиеся полосы как основной свет или зонирование.</p>
+        <div class="price-row">
+          <span style="color: var(--text-secondary); font-size: 14px;">За погонный метр</span>
+          <span class="price-val">от 2 900 ₽/м.п.</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-outline" onclick="openSpec('Световые линии 30 мм', 'CRI > 90, рассеиватель без точек, блоки питания выносятся в сервисный люк.')">Детали</button>
+          <a href="calculator.html?preset=lines" class="btn btn-primary">В расчет</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="tracks">
+        <img class="card-img" src="img/track.jpg" alt="Магнитный трек-свет">
+        <span class="spec-pill">48V Magnetic</span>
+        <h3>Магнитный трек-свет</h3>
+        <p style="color: var(--text-secondary);">Споты и линейные модули защелкиваются магнитами и двигаются по шине.</p>
+        <div class="price-row">
+          <span style="color: var(--text-secondary); font-size: 14px;">Шина + монтаж</span>
+          <span class="price-val">от 3 600 ₽/м.п.</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-outline" onclick="openSpec('Магнитный трек 48V', 'Безопасное низковольтное питание, совместимость с диммерами и умным домом.')">Детали</button>
+          <a href="calculator.html?preset=tracks" class="btn btn-primary">В расчет</a>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="profiles">
+        <img class="card-img" src="img/floating.jpg" alt="Парящий потолок">
+        <span class="spec-pill">LED-контур</span>
+        <h3>Парящий потолок</h3>
+        <p style="color: var(--text-secondary);">Мягкая подсветка по периметру стен с эффектом невесомости.</p>
+        <div class="price-row">
+          <span style="color: var(--text-secondary); font-size: 14px;">Под ключ</span>
+          <span class="price-val">от 1 850 ₽/м²</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-outline" onclick="openSpec('Парящий профиль', 'Скрытая лента с защитой от перегрева, температура света 2700K–4000K.')">Детали</button>
+          <a href="calculator.html?preset=floating" class="btn btn-primary">В расчет</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom: 10px;">
+          <span class="logo-line"></span> LUMINA PRO
+        </a>
+        <p>Студия современного освещения и натяжных потолков.</p>
+      </div>
+      <div>
+        <p>Ежедневно с 09:00 до 21:00</p>
+        <p style="color: var(--text-primary); font-weight: 700; font-size: 16px; margin-top: 4px;">+7 (8482) 00-00-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeLeadModal()">×</button>
+      <h3 id="modalTitle" style="font-size: 24px; margin-bottom: 8px;">Записаться на замер</h3>
+      <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+        Инженер привезет образцы профилей, полотен и сделает 3D-схему освещения.
+      </p>
+      <form class="js-lead-form">
+        <input type="hidden" name="context" id="leadContext" value="Каталог">
+        <input type="text" name="name" class="input-field" placeholder="Ваше имя">
+        <input type="tel" name="phone" class="input-field" placeholder="+7 (999) 000-00-00" required>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Жду звонка инженера</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const catalogCards = document.querySelectorAll('#catalogGrid .card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        catalogCards.forEach(card => {
+          const match = cat === 'all' || card.dataset.cat === cat;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+
+    window.openSpec = (title, text) => {
+      openLeadModal(title, text);
+      const subtitle = document.querySelector('#leadModal .modal-box p');
+      if (subtitle) subtitle.textContent = text;
+    };
+  </script>
+</body>
+</html>

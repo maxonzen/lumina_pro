@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINA PRO — Дизайнерские натяжные потолки и световые системы</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero {
+      padding: 56px 0 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(255, 184, 77, 0.14);
+      color: var(--accent-warm);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+    .hero h1 span {
+      color: var(--accent-warm);
+      text-shadow: 0 0 28px rgba(255, 184, 77, 0.35);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Интерактивный блок-симулятор потолка с твоим фото */
+    .ceiling-preview {
+      position: relative;
+      height: 460px;
+      border-radius: var(--radius-lg);
+      background-color: #0d0f14;
+      border: 1px solid rgba(255, 184, 77, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      box-shadow: 0 0 60px rgba(255, 184, 77, 0.16);
+      transition: all 0.5s ease;
+    }
+    .ceiling-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.5s ease;
+      filter: brightness(0.95) contrast(1.05);
+    }
+    .ceiling-preview::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 10, 15, 0.65) 0%, rgba(9, 10, 15, 0.1) 45%, rgba(9, 10, 15, 0.92) 100%);
+      pointer-events: none;
+    }
+    .ceiling-preview.off .ceiling-bg-img {
+      filter: brightness(0.28) saturate(0.4);
+    }
+    .ceiling-preview.off {
+      border-color: var(--border-color);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .light-bar-1, .light-bar-2 {
+      position: absolute;
+      z-index: 1;
+      background: #fff6e5;
+      border-radius: 4px;
+      box-shadow: 0 0 14px #ffb84d, 0 0 32px #ffb84d;
+      transition: all 0.45s ease;
+    }
+    .light-bar-1 {
+      top: 68px;
+      left: 8%;
+      width: 84%;
+      height: 5px;
+      transform: rotate(-5deg);
+    }
+    .light-bar-2 {
+      top: 110px;
+      right: 14%;
+      width: 5px;
+      height: 165px;
+    }
+    .ceiling-preview.off .light-bar-1,
+    .ceiling-preview.off .light-bar-2 {
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: none;
+    }
+
+    .light-switch-panel {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      background: rgba(14, 16, 24, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .switch-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent-warm);
+      color: #090a0f;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .showcase-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--accent-warm);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .bento-wide {
+      grid-column: span 2;
+    }
+    .bento-tag {
+      font-size: 13px;
+      color: var(--accent-warm);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .bento-grid h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .bento-grid p {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .quiz-box {
+      background: linear-gradient(145deg, #141722 0%, #0e1018 100%);
+      border: 1px solid rgba(255, 184, 77, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .quiz-opt {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+    }
+    .quiz-opt:hover, .quiz-opt.selected {
+      border-color: var(--accent-warm);
+      background: rgba(255, 184, 77, 0.12);
+    }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .showcase-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .bento-wide { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-line"></span> LUMINA PRO
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Главная</a></li>
+        <li><a href="catalog.html">Решения и свет</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li>
+        <li><a href="portfolio.html">Объекты</a></li>
+        <li><a href="contacts.html">Замер и контакты</a></li>
+      </ul>
+      <button class="btn btn-primary" onclick="openLeadModal('Вызвать инженера на замер', 'Шапка сайта')">Замер за 0 ₽</button>
+      <button class="burger" id="burgerBtn">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">✦ Монтаж без пыли по ГОСТ за 1 день</div>
+        <h1>Потолки со <span>световыми линиями</span> и теневым профилем</h1>
+        <p style="color: var(--text-secondary); font-size: 18px;">
+          Проектируем современное освещение под ключ: профили EuroKRAAB, магнитные трек-системы, парящий контур и полотна BAUF без запаха.
+        </p>
+        <div class="hero-actions">
+          <a href="calculator.html" class="btn btn-primary">Рассчитать смету онлайн</a>
+          <a href="portfolio.html" class="btn btn-outline">Смотреть 40+ объектов</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">15 лет</div>
+            <div class="stat-label">Гарантия на полотно</div>
+          </div>
+          <div>
+            <div class="stat-num">1 день</div>
+            <div class="stat-label">Средний срок монтажа</div>
+          </div>
+          <div>
+            <div class="stat-num">0 ₽</div>
+            <div class="stat-label">Выезд с 3D-расчетом</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ceiling-preview" id="ceilingPreview">
+        <img class="ceiling-bg-img" src="img/hero.jpg" alt="Современный интерьер со световыми линиями на потолке">
+        <div class="light-bar-1"></div>
+        <div class="light-bar-2"></div>
+
+        <div style="position: relative; z-index: 2;">
+          <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-warm); font-weight: 700;">Интерактивный макет</span>
+          <h3 style="font-size: 20px; margin-top: 4px;">Световые линии Flexy 30 мм</h3>
+        </div>
+
+        <div class="light-switch-panel">
+          <div>
+            <div style="font-size: 13px; color: var(--text-secondary);">Режим освещения</div>
+            <div id="lightStatusText" style="font-weight: 700; color: var(--accent-warm);">Линии включены (4000K)</div>
+          </div>
+          <button class="switch-btn" id="toggleLightBtn">Выключить свет</button>
+        </div>
+      </div>
+    </section>
+    <section class="section reveal">
+      <h2 class="section-title">Популярные световые решения</h2>
+      <p class="section-subtitle">Реальные конфигурации, которые чаще всего заказывают в современные квартиры и дома.</p>
+
+      <div class="showcase-grid">
+        <article class="card">
+          <img class="card-img" src="img/shadow.jpg" alt="Теневой профиль EuroKRAAB">
+          <span class="bento-tag">ОТ 1 490 ₽/М²</span>
+          <h3 style="font-size: 21px; margin-bottom: 8px;">Теневой профиль EuroKRAAB</h3>
+          <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 18px;">
+            Идеальный ровный зазор 6 мм по периметру стен без резиновых заглушек и потолочных плинтусов.
+          </p>
+          <a href="calculator.html?preset=shadow" class="btn btn-outline" style="width: 100%;">Рассчитать стоимость</a>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="img/lines.jpg" alt="Световые линии 30 и 50 мм">
+          <span class="bento-tag">ОТ 2 900 ₽/М.П.</span>
+          <h3 style="font-size: 21px; margin-bottom: 8px;">Световые линии 30 и 50 мм</h3>
+          <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 18px;">
+            Заменяют люстру, зонируют пространство и дают мягкий равномерный свет без видимых точек диодов.
+          </p>
+          <a href="calculator.html?preset=lines" class="btn btn-outline" style="width: 100%;">Рассчитать стоимость</a>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="img/track.jpg" alt="Магнитные трек-системы 48V">
+          <span class="bento-tag">ОТ 3 600 ₽/М.П.</span>
+          <h3 style="font-size: 21px; margin-bottom: 8px;">Магнитные трек-системы 48V</h3>
+          <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 18px;">
+            Встраиваемые шинопроводы со съемными светильниками: меняйте сценарий света одним движением руки.
+          </p>
+          <a href="calculator.html?preset=tracks" class="btn btn-outline" style="width: 100%;">Рассчитать стоимость</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">Недавние объекты</h2>
+      <p class="section-subtitle">Живые примеры освещения, которые мы смонтировали за последние 2 недели.</p>
+
+      <div class="showcase-grid">
+        <article class="card">
+          <img class="card-img" src="img/project1.jpg" alt="Кухня-гостиная со световыми линиями">
+          <div class="showcase-meta"><span>КУХНЯ-ГОСТИНАЯ · 34 М²</span><span>48 900 ₽</span></div>
+          <h3>Световые линии + магнитный трек</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">Полотно BAUF 205, два контура диммирования и теневой профиль по периметру.</p>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="img/project2.jpg" alt="Парящий потолок с подсветкой">
+          <div class="showcase-meta"><span>СПАЛЬНЯ · 19 М²</span><span>29 400 ₽</span></div>
+          <h3>Парящий потолок с подсветкой 2700K</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">Скрытая ниша для штор ПК-5 с LED-лентой и точечными светильниками.</p>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="img/project3.jpg" alt="Комплексный свет под ключ">
+          <div class="showcase-meta"><span>КВАРТИРА · 58 М²</span><span>84 500 ₽</span></div>
+          <h3>Комплексный свет под ключ</h3>
+          <p style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">Монтаж за 2 дня с выносом блоков питания в сервисный щиток.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">Технологии чистого монтажа</h2>
+      <p class="section-subtitle">Работаем по договору с фиксированной сметой до начала работ.</p>
+
+      <div class="bento-grid">
+        <div class="card bento-wide">
+          <span class="bento-tag">01 / ТЕХНОЛОГИЯ EUROKRAAB</span>
+          <h3>Теневое примыкание к стене без плинтусов</h3>
+          <p>Четкий ровный зазор по всему периметру создает эффект «парящей» бетонной плиты. Стены можно красить или переклеивать обои без демонтажа потолка.</p>
+        </div>
+        <div class="card">
+          <span class="bento-tag">02 / БЕЗОПАСНОСТЬ</span>
+          <h3>Газовые баллоны из композита</h3>
+          <p>Используем только взрывобезопасные полимерные баллоны и перфораторы с пылесборниками.</p>
+        </div>
+        <div class="card">
+          <span class="bento-tag">03 / ГАРАНТИЯ 15 ЛЕТ</span>
+          <h3>Полотна BAUF и MSD Evolution</h3>
+          <p>Премиальный ПВХ повышенной плотности: не провисает, не желтеет и выдерживает до 100 литров воды при затоплении.</p>
+        </div>
+        <div class="card bento-wide">
+          <span class="bento-tag">04 / СЦЕНАРИИ СВЕТА</span>
+          <h3>Управление со смартфона и голосом (Алиса)</h3>
+          <p>Настраивайте яркость и температуру света (от теплого вечернего 2700K до рабочего 5000K) с пульта, диммера или через умный дом.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="quiz-box">
+        <span class="badge">Экспресс-подбор за 15 секунд</span>
+        <h2 style="font-size: 28px; margin-bottom: 8px;">Узнайте точную стоимость с учетом скидки 15% на световые линии</h2>
+        <p style="color: var(--text-secondary);">Выберите помещение, куда планируете установку:</p>
+
+        <div class="quiz-options" id="quizStep1">
+          <button type="button" class="quiz-opt" data-val="Квартира целиком">🏢 Квартира целиком</button>
+          <button type="button" class="quiz-opt" data-val="Кухня-гостиная">🛋️ Кухня-гостиная</button>
+          <button type="button" class="quiz-opt" data-val="Спальня / Детская">🛏️ Спальня / Детская</button>
+          <button type="button" class="quiz-opt" data-val="Загородный дом">🏡 Загородный дом</button>
+        </div>
+
+        <form class="js-lead-form" style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px;">
+          <input type="hidden" name="context" id="quizSelectedRoom" value="Не выбрано">
+          <input type="text" name="name" class="input-field" placeholder="Ваше имя" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+          <input type="tel" name="phone" class="input-field" placeholder="+7 (999) 000-00-00" required style="flex: 1; min-width: 200px; margin-bottom: 0;">
+          <button type="submit" class="btn btn-primary">Получить расчет в мессенджер</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom: 10px;">
+          <span class="logo-line"></span> LUMINA PRO
+        </a>
+        <p>Студия современного освещения и натяжных потолков.</p>
+      </div>
+      <div>
+        <p>Ежедневно с 09:00 до 21:00</p>
+        <p style="color: var(--text-primary); font-weight: 700; font-size: 16px; margin-top: 4px;">+7 (8482) 00-00-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeLeadModal()">×</button>
+      <h3 id="modalTitle" style="font-size: 24px; margin-bottom: 8px;">Записаться на замер</h3>
+      <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+        Инженер привезет образцы профилей, полотен и сделает 3D-схему освещения.
+      </p>
+      <form class="js-lead-form">
+        <input type="hidden" name="context" id="leadContext" value="Модальное окно">
+        <input type="text" name="name" class="input-field" placeholder="Ваше имя">
+        <input type="tel" name="phone" class="input-field" placeholder="+7 (999) 000-00-00" required>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Жду звонка инженера</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const preview = document.getElementById('ceilingPreview');
+    const toggleBtn = document.getElementById('toggleLightBtn');
+    const statusText = document.getElementById('lightStatusText');
+    let isLit = true;
+
+    toggleBtn.addEventListener('click', () => {
+      isLit = !isLit;
+      preview.classList.toggle('off', !isLit);
+      document.body.classList.toggle('lights-off', !isLit);
+      toggleBtn.textContent = isLit ? 'Выключить свет' : 'Включить свет';
+      statusText.textContent = isLit ? 'Линии включены (4000K)' : 'Освещение выключено';
+      statusText.style.color = isLit ? 'var(--accent-warm)' : 'var(--text-secondary)';
+    });
+
+    const quizOpts = document.querySelectorAll('.quiz-opt');
+    const hiddenRoom = document.getElementById('quizSelectedRoom');
+    quizOpts.forEach(btn => {
+      btn.addEventListener('click', () => {
+        quizOpts.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        hiddenRoom.value = btn.dataset.val;
+      });
+    });
+  </script>
+</body>
+</html>

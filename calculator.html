@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор сметы — LUMINA PRO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .field-group {
+      margin-bottom: 24px;
+    }
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .field-val {
+      color: var(--accent-warm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-warm);
+      cursor: pointer;
+    }
+    .summary-box {
+      position: sticky;
+      top: 100px;
+    }
+    .summary-total {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent-warm);
+      margin: 12px 0 6px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    @media (max-width: 900px) {
+      .calc-layout { grid-template-columns: 1fr; }
+      .summary-box { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-line"></span> LUMINA PRO
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Решения и свет</a></li>
+        <li><a href="calculator.html" class="active">Калькулятор</a></li>
+        <li><a href="portfolio.html">Объекты</a></li>
+        <li><a href="contacts.html">Замер и контакты</a></li>
+      </ul>
+      <button class="btn btn-primary" onclick="openLeadModal('Вызвать инженера на замер', 'Калькулятор')">Замер за 0 ₽</button>
+      <button class="burger" id="burgerBtn">☰</button>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1 class="section-title">Онлайн-калькулятор сметы</h1>
+    <p class="section-subtitle">
+      Прикиньте ориентировочный бюджет за 30 секунд. Точную сумму инженер зафиксирует после лазерного замера.
+    </p>
+
+    <div class="calc-layout">
+      <div class="card">
+        <div class="field-group">
+          <div class="field-head">
+            <label for="areaRange">Площадь помещения</label>
+            <span class="field-val" id="areaOut">24 м²</span>
+          </div>
+          <input type="range" id="areaRange" min="6" max="120" value="24">
+        </div>
+
+        <div class="field-group">
+          <div class="field-head">
+            <label for="profileSelect">Тип профиля и полотна</label>
+          </div>
+          <select id="profileSelect" class="input-field" style="margin-bottom: 0;">
+            <option value="1490">Теневой профиль EuroKRAAB + BAUF (1 490 ₽/м²)</option>
+            <option value="1850">Парящий контур + подсветка (1 850 ₽/м²)</option>
+            <option value="1190">Базовый матовый ПВХ (1 190 ₽/м²)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <div class="field-head">
+            <label for="linesRange">Световые линии 30 мм</label>
+            <span class="field-val" id="linesOut">6 м.п.</span>
+          </div>
+          <input type="range" id="linesRange" min="0" max="40" value="6">
+        </div>
+
+        <div class="field-group">
+          <div class="field-head">
+            <label for="tracksRange">Магнитные треки</label>
+            <span class="field-val" id="tracksOut">2 м.п.</span>
+          </div>
+          <input type="range" id="tracksRange" min="0" max="20" value="2">
+        </div>
+
+        <div class="field-group" style="margin-bottom: 0;">
+          <div class="field-head">
+            <label for="spotsRange">Точечные светильники / споты</label>
+            <span class="field-val" id="spotsOut">6 шт.</span>
+          </div>
+          <input type="range" id="spotsRange" min="0" max="30" value="6">
+        </div>
+      </div>
+
+      <aside class="card summary-box">
+        <span style="font-size: 13px; color: var(--text-secondary);">Предварительный расчет</span>
+        <div class="summary-total" id="totalPrice">68 760 ₽</div>
+        <div class="summary-line"><span>Полотно и профиль</span><span id="baseSum">35 760 ₽</span></div>
+        <div class="summary-line"><span>Световые линии</span><span id="linesSum">17 400 ₽</span></div>
+        <div class="summary-line"><span>Треки и свет</span><span id="lightSum">15 600 ₽</span></div>
+
+        <form class="js-lead-form" style="margin-top: 22px;">
+          <input type="hidden" name="context" id="calcPayload" value="">
+          <input type="text" name="name" class="input-field" placeholder="Ваше имя">
+          <input type="tel" name="phone" class="input-field" placeholder="+7 (999) 000-00-00" required>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Зафиксировать смету</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom: 10px;">
+          <span class="logo-line"></span> LUMINA PRO
+        </a>
+        <p>Студия современного освещения и натяжных потолков.</p>
+      </div>
+      <div>
+        <p>Ежедневно с 09:00 до 21:00</p>
+        <p style="color: var(--text-primary); font-weight: 700; font-size: 16px; margin-top: 4px;">+7 (8482) 00-00-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeLeadModal()">×</button>
+      <h3 id="modalTitle" style="font-size: 24px; margin-bottom: 8px;">Записаться на замер</h3>
+      <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+        Инженер привезет образцы профилей, полотен и сделает 3D-схему освещения.
+      </p>
+      <form class="js-lead-form">
+        <input type="hidden" name="context" id="leadContext" value="Калькулятор">
+        <input type="text" name="name" class="input-field" placeholder="Ваше имя">
+        <input type="tel" name="phone" class="input-field" placeholder="+7 (999) 000-00-00" required>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Жду звонка инженера</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const areaRange = document.getElementById('areaRange');
+    const profileSelect = document.getElementById('profileSelect');
+    const linesRange = document.getElementById('linesRange');
+    const tracksRange = document.getElementById('tracksRange');
+    const spotsRange = document.getElementById('spotsRange');
+
+    const fmt = (n) => `${n.toLocaleString('ru-RU')} ₽`;
+
+    function recalc() {
+      const area = Number(areaRange.value);
+      const rate = Number(profileSelect.value);
+      const lines = Number(linesRange.value);
+      const tracks = Number(tracksRange.value);
+      const spots = Number(spotsRange.value);
+
+      document.getElementById('areaOut').textContent = `${area} м²`;
+      document.getElementById('linesOut').textContent = `${lines} м.п.`;
+      document.getElementById('tracksOut').textContent = `${tracks} м.п.`;
+      document.getElementById('spotsOut').textContent = `${spots} шт.`;
+
+      const baseSum = area * rate;
+      const linesSum = lines * 2900;
+      const lightSum = tracks * 3600 + spots * 1400;
+      const total = baseSum + linesSum + lightSum;
+
+      document.getElementById('baseSum').textContent = fmt(baseSum);
+      document.getElementById('linesSum').textContent = fmt(linesSum);
+      document.getElementById('lightSum').textContent = fmt(lightSum);
+      document.getElementById('totalPrice').textContent = fmt(total);
+
+      document.getElementById('calcPayload').value =
+        `${area} м², линии ${lines} м.п., треки ${tracks} м.п., споты ${spots} шт. = ${fmt(total)}`;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const preset = params.get('preset');
+    if (preset === 'floating') profileSelect.value = '1850';
+    if (preset === 'lines') linesRange.value = '14';
+    if (preset === 'tracks') tracksRange.value = '6';
+
+    [areaRange, profileSelect, linesRange, tracksRange, spotsRange].forEach(el => {
+      el.addEventListener('input', recalc);
+      el.addEventListener('change', recalc);
+    });
+    recalc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Замер и контакты — LUMINA PRO</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    .step-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-warm);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 0;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .faq-a {
+      display: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      padding-top: 10px;
+    }
+    .faq-item.open .faq-a {
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .contacts-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-line"></span> LUMINA PRO
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Решения и свет</a></li>
+        <li><a href="calculator.html">Калькулятор</a></li>
+        <li><a href="portfolio.html">Объекты</a></li>
+        <li><a href="contacts.html" class="active">Замер и контакты</a></li>
+      </ul>
+      <button class="btn btn-primary" onclick="openLeadModal('Вызвать инженера на замер', 'Контакты')">Замер за 0 ₽</button>
+      <button class="burger" id="burgerBtn">☰</button>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1 class="section-title">Как проходит работа</h1>
+    <p class="section-subtitle">
+      Фиксируем смету на замере, привозим образцы освещения и сдаем объект по чек-листу без скрытых доплат.
+    </p>
+
+    <div class="steps-grid">
+      <div class="card reveal">
+        <span class="step-num">ШАГ 01</span>
+        <h3>Замер и схема</h3>
+        <p style="color: var(--text-secondary);">Лазерный нивелир, раскладка световых линий и расчет блоков питания.</p>
+      </div>
+      <div class="card reveal">
+        <span class="step-num">ШАГ 02</span>
+        <h3>Крой и сборка</h3>
+        <p style="color: var(--text-secondary);">Раскрой полотен и подготовка алюминиевых профилей в цеху.</p>
+      </div>
+      <div class="card reveal">
+        <span class="step-num">ШАГ 03</span>
+        <h3>Чистый монтаж</h3>
+        <p style="color: var(--text-secondary);">Перфораторы с пылесборниками и композитные баллоны.</p>
+      </div>
+      <div class="card reveal">
+        <span class="step-num">ШАГ 04</span>
+        <h3>Гарантия 15 лет</h3>
+        <p style="color: var(--text-secondary);">Подписываем акт, выдаем гарантию на полотно и световые модули.</p>
+      </div>
+    </div>
+
+    <div class="contacts-layout">
+      <div class="card">
+        <h2 style="font-size: 24px; margin-bottom: 12px;">Частые вопросы</h2>
+        <div class="faq-item open">
+          <button type="button" class="faq-q">На сколько опускается потолок с теневым профилем? <span>+</span></button>
+          <div class="faq-a">Обычно на 4–4.5 см от самой нижней точки перекрытия, а под магнитные треки — от 6.5 см.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">Можно ли монтировать до поклейки обоев? <span>+</span></button>
+          <div class="faq-a">Да, теневой профиль отлично работает как до финишной отделки, так и после покраски стен.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">Где прячутся драйверы для световых линий? <span>+</span></button>
+          <div class="faq-a">В техническом нишевом отсеке или за ревизионным люком для быстрого обслуживания.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 24px; margin-bottom: 8px;">Записаться на замер</h2>
+        <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+          Работаем по Тольятти и пригороду. Ежедневно с 09:00 до 21:00, тел. +7 (8482) 00-00-00.
+        </p>
+        <form class="js-lead-form">
+          <input type="hidden" name="context" value="Страница контактов">
+          <input type="text" name="name" class="input-field" placeholder="Ваше имя">
+          <input type="tel" name="phone" class="input-field" placeholder="+7 (999) 000-00-00" required>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Забронировать время</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom: 10px;">
+          <span class="logo-line"></span> LUMINA PRO
+        </a>
+        <p>Студия современного освещения и натяжных потолков.</p>
+      </div>
+      <div>
+        <p>Ежедневно с 09:00 до 21:00</p>
+        <p style="color: var(--text-primary); font-weight: 700; font-size: 16px; margin-top: 4px;">+7 (8482) 00-00-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeLeadModal()">×</button>
+      <h3 id="modalTitle" style="font-size: 24px; margin-bottom: 8px;">Записаться на замер</h3>
+      <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">
+        Инженер привезет образцы профилей, полотен и сделает 3D-схему освещения.
+      </p>
+      <form class="js-lead-form">
+        <input type="hidden" name="context" id="leadContext" value="Контакты">
+        <input type="text" name="name" class="input-field" placeholder="Ваше имя">
+        <input type="tel" name="phone" class="input-field" placeholder="+7 (999) 000-00-00" required>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Жду звонка инженера</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
